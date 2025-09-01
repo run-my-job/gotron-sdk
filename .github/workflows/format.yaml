@@ -1,15 +1,11 @@
 name: Format and Tidy Check
 
-on:
-  push:
-    branches: [ master, develop ]
-  pull_request:
-    branches: [ master, develop ]
+on: push
 
 jobs:
   format-tidy:
     name: Format and Tidy Check
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Check out code
         uses: actions/checkout@v4
@@ -30,7 +26,7 @@ jobs:
             echo "goimports has modified files. Please run 'make goimports' and commit changes."
             exit 1
           fi
-          
+
       - name: Check go mod tidy
         run: |
           go mod tidy
@@ -40,7 +36,8 @@ jobs:
           fi
 
       - name: Install golangci-lint
-        run: go install github.com/golangci/golangci-lint/cmd/golangci-lint@latest
+        run: go install 
+          github.com/golangci/golangci-lint/cmd/golangci-lint@latest
 
       - name: Check golangci-lint
         run: make lint
